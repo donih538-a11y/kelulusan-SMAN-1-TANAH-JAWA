@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Kelulusan SMA Negeri 1 Tanah Jawa</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .container { width: 100%; max-width: 650px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; padding: 40px 20px; align-self: center; }
+        .logo { width: 80px; margin-bottom: 15px; }
+        h1 { color: #0d276b; font-size: 1.3em; margin: 10px 0; }
+        h2 { color: #0d276b; font-size: 1.1em; margin-bottom: 30px; }
+        input[type="text"] { padding: 12px; width: 80%; max-width: 300px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; text-align: center; }
+        button { padding: 12px 25px; background: #a34c31; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .hasil { display: none; margin-top: 30px; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        .lulus { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .tidak-ditemukan { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+        footer { margin-top: 40px; font-size: 0.85em; color: #555; }
+        .congrats { color: #a34c31; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+	<img src="logo.JPG" alt="Logo" class="logo">
+        <h1>◆ MENUJU PENGUMUMAN KELULUSAN 04 MEI 2026 ◆</h1>
+        <h2>SMA NEGERI 1 TANAH JAWA TP. 2025-2026</h2>
+        <p>Ketikan NISN Anda Dibawah Ini:</p>
+        <input type="text" id="nisn-input" placeholder="Contoh: 1234567890">
+        <br>
+        <button onclick="cek()">Klik CEK KELULUSAN</button>
+        <div id="hasil-container" class="hasil">
+            <h3 id="hasil-nama"></h3>
+            <h3 id="hasil-status"></h3>
+            <p id="hasil-detail"></p>
+        </div>
+        <footer>
+            <p class="congrats">✦ SELAMAT KEPADA SISWA YANG TELAH DINYATAKAN LULUS ✦</p>
+            <p>Pengambilan SKL Akan diinformasikan melalui Group WA Wali Kelas:</p>
+            <p>&copy; 2026 By. SMA NEGERI 1 TANAH JAWA - Operator Sekolah (Doni HIdayat)</p>
+        </footer>
+    </div>
+    <script>
+        const db = {
+        "0086085144": {
+                "nama": "ADE IRFANSYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072698544": {
+                "nama": "ADELA TABITA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3070908128": {
+                "nama": "ADINDA SYAHPUTRI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081999200": {
+                "nama": "Adit Prasetia Damanik",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086960015": {
+                "nama": "AFIF PRASETYA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089406009": {
+                "nama": "Afifa Afrah",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082776807": {
+                "nama": "AFIFAH ADAWIYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081769330": {
+                "nama": "AGUSTINUS HOLONG MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088329826": {
+                "nama": "AHMAD FEBRIADI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082212516": {
+                "nama": "Alif Fahlevi",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075946730": {
+                "nama": "ALQODIR SIDABUTAR",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081061511": {
+                "nama": "AMANDA NUR ADNIN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083625995": {
+                "nama": "Ambrosius Carlos Stefen Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0074154050": {
+                "nama": "AMELIA IVANTI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089270470": {
+                "nama": "Amir Alifsyah Samosir",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084765984": {
+                "nama": "AMOS VIKTOR NABABAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081931226": {
+                "nama": "ANDRIAN CARNEY PARDOSI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083817678": {
+                "nama": "ANGGI PRICILIA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087598030": {
+                "nama": "Anggi Ronauli Sinambela",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082662133": {
+                "nama": "ANGGUN RAHAYU AULIA TAMPUBOLON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082032072": {
+                "nama": "ANISAH NUR KHOPIVA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084383853": {
+                "nama": "Aqilah Az Zahra",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083889226": {
+                "nama": "AQUEEN CHIONA KHUSNICKOVA SIMANJUNTAK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086090045": {
+                "nama": "ARGA KRISTIAN SIMANJUNTAK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081948716": {
+                "nama": "ARGA MESYAH PUTRA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088556249": {
+                "nama": "Arga Pratama Rajagukguk",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075085977": {
+                "nama": "ARGA RIVALDO SARAGI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085675752": {
+                "nama": "Ari Sondang Hasiholan Sinurat",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087192704": {
+                "nama": "Arif Mustafa",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084722141": {
+                "nama": "Arionnata Siallagan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081860300": {
+                "nama": "Arjun Gilang Pratama",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081598640": {
+                "nama": "ARYA GANA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087378160": {
+                "nama": "ARZA ADITYA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073625835": {
+                "nama": "ASTRI RIZKI ZUANDA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0067631878": {
+                "nama": "ASTRID MARGARETH BR PAKPAHAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088010638": {
+                "nama": "AULIA SHOFA WIJAYA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073267563": {
+                "nama": "Aurellia Ananda Tri Fena",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084447011": {
+                "nama": "AYU AULIA SYAHRANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085392706": {
+                "nama": "BELLA CLAUDIA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087894832": {
+                "nama": "BERNANDUS PAREL SIRAIT",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087307990": {
+                "nama": "BILBY WIJAYA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0074146674": {
+                "nama": "BILQY ARYEZA ALAN LUBIS",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084305832": {
+                "nama": "Bona Patron Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082474501": {
+                "nama": "BUNGA DWI AYUNDA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089943887": {
+                "nama": "BYANCA SALSABILA SIREGAR",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088570401": {
+                "nama": "CARLOS BONAY SIRAIT",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084140591": {
+                "nama": "Celine Yolanda Valencia Siregar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085589513": {
+                "nama": "CELSI OLIVIA DOLOKSARIBU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081979627": {
+                "nama": "CELSIH UMAIKA UMAROH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086629601": {
+                "nama": "Chalista Anastasia Tambunan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086745456": {
+                "nama": "CHARMEL DIVA PANJAITAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087676280": {
+                "nama": "CHARRISA KHAIRIZA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081625981": {
+                "nama": "CHELSEA AZHURA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084629604": {
+                "nama": "Chelsea Novriyanti Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085445144": {
+                "nama": "Chelsya Mei Dameria Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082810450": {
+                "nama": "CINTHYA AYUSTIKA SIALLAGAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087856151": {
+                "nama": "CLAURA OCTAVIA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087732131": {
+                "nama": "DAFFA AZIZY HAKIM",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0067190567": {
+                "nama": "DANIEL ADYTIA LINGGOM SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0095610865": {
+                "nama": "DASTARULI MEI ARINA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081649057": {
+                "nama": "Decha Alya Sabila",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084995011": {
+                "nama": "DEKLARA PASARIBU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082440661": {
+                "nama": "DELA NOVITA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0091774494": {
+                "nama": "Delita Juwita Sidabutar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081954492": {
+                "nama": "DENIS SIBARANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086520096": {
+                "nama": "DENISHA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082020876": {
+                "nama": "DERBY IRFANSYAH SARAGIH TURNIP",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085561916": {
+                "nama": "Desi Marsanda Sianipar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075020371": {
+                "nama": "DESI SIMANJUNTAK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082170298": {
+                "nama": "Desparado Sirait",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072751776": {
+                "nama": "Desty Natalia Nainggolan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073627773": {
+                "nama": "Desy Putri Ayuni",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087368493": {
+                "nama": "Dhita Zessika Butar Butar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081493392": {
+                "nama": "DIAN MIRANDA HUTAPEA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089119697": {
+                "nama": "DIAZ HASBI ALFARU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0067654076": {
+                "nama": "Dicky Prasetyo",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3085835638": {
+                "nama": "DICKY SUHARDIANSYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088472103": {
+                "nama": "DINA SURYANA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084466513": {
+                "nama": "DINDA AMANDA PUTRI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087557808": {
+                "nama": "DINDA KHAIRUNNISA SUNER",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085067206": {
+                "nama": "DINI SURYANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0078824672": {
+                "nama": "DISTY OVIE CAHYA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085725163": {
+                "nama": "DWI ANANTA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086865618": {
+                "nama": "Dwi Oktavania Butar Butar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084023825": {
+                "nama": "Ebenezeer Siregar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084122197": {
+                "nama": "EFALDO MIKAEL SILABAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087876914": {
+                "nama": "ELPI ROSNITA SIHOTANG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089933364": {
+                "nama": "ERDWITA CRISANNA TINDAON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085815374": {
+                "nama": "EVELINA GULTOM",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0077357342": {
+                "nama": "FABIAN ANGGI PRATAMA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073425868": {
+                "nama": "FADILLAH RAMADHANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0099253027": {
+                "nama": "FAHREZI HARAHAP",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087656389": {
+                "nama": "FAHRI ADITYA SIREGAR",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089681376": {
+                "nama": "FARIZ DICKO FEBRIANSYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083705557": {
+                "nama": "FATIR ARSENO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086214761": {
+                "nama": "FAUJIAH HUMAYRO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088641047": {
+                "nama": "Febry Indri Yanti Siregar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081932188": {
+                "nama": "Feby Assalwa",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085611127": {
+                "nama": "Feri Sentosa Tampubolon",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075550162": {
+                "nama": "FERNANDO NICHOLAS",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075426662": {
+                "nama": "FERRY ANDREAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087487374": {
+                "nama": "Fiola Citra Laura Hutagaol",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087129817": {
+                "nama": "Firdayani Pasaribu",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082010885": {
+                "nama": "Fitri Anti Nainggolan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081798294": {
+                "nama": "GABRIEL PERDANA PASARIBU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086916818": {
+                "nama": "GABRIEL SHARON SILAEN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0077116825": {
+                "nama": "GALANG PARNINGOTAN SIHOMBING",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081618586": {
+                "nama": "Gio Prayer Rajagukguk",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084291155": {
+                "nama": "GITA ADISTY PANGGABEAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087623103": {
+                "nama": "GITA RAMONA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087682028": {
+                "nama": "Gustia Astri Yanti",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0077452982": {
+                "nama": "HAIKAL SIMANJUNTAK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0078631647": {
+                "nama": "Hanna Mastina Pakpahan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084133027": {
+                "nama": "HARISKY SADEWO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087716391": {
+                "nama": "Herry Parlinggoman Tampubolon",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082765949": {
+                "nama": "Hotmariah Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0074527969": {
+                "nama": "Hotmian Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084523713": {
+                "nama": "Indah Adelia Pasaribu",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083361124": {
+                "nama": "Indah Dayanti Sirait",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086862794": {
+                "nama": "INDAH PERMATA SARI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087557333": {
+                "nama": "Inriani Banjarnahor",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089334951": {
+                "nama": "Intan Dameria Sitorus",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085735626": {
+                "nama": "ISMI HARPANDIANSYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089942294": {
+                "nama": "JAKA SYAPUTRA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089978970": {
+                "nama": "JECHIKA IVANA MAGDALENA TAMBUNAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085114516": {
+                "nama": "JESIKA ROMAITO JULISE NABABAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0078821822": {
+                "nama": "Jesika Sitorus",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088852765": {
+                "nama": "JHELSEA YULANIE PASARIBU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084001003": {
+                "nama": "JHIAN FAUZIA SIRAIT",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085802816": {
+                "nama": "JHON APRIL SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083825842": {
+                "nama": "JOEL HOLDEN STEVEN SIAHAAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081070683": {
+                "nama": "JORDANIUS SIMATUPANG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086588194": {
+                "nama": "JOSUA RUMAHORBO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082378410": {
+                "nama": "Jovanka Yeftani Sirait",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089095907": {
+                "nama": "JUDITH CRISTY GRAVRILA SIHOMBING",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089335813": {
+                "nama": "JUNI KEYZA EFFELIN SIHITE",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085948612": {
+                "nama": "Karina Nurtasya Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082416261": {
+                "nama": "KAYLA DWI AZZANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089472299": {
+                "nama": "Kaysere Priyola Napitu",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3074929120": {
+                "nama": "KEVIN RIZKY PRATAMA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088240584": {
+                "nama": "KEYSHA DAYENA QUEEN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0071861967": {
+                "nama": "Koko Willy Simbolon",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0079446376": {
+                "nama": "Lamtama Novrianti Sidabutar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081873786": {
+                "nama": "Layla Kristin Sembiring",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088385864": {
+                "nama": "LAYLYTA WILDANI ANNUR",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081208284": {
+                "nama": "Lidia Hutasoit",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083853898": {
+                "nama": "LIRENCIA ULINA TAMPUBOLON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087629371": {
+                "nama": "LOIDE SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086312425": {
+                "nama": "LOLA AFRILIA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0064564658": {
+                "nama": "M. Ichsan Haykal",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086777885": {
+                "nama": "MAGDALENA SIADARI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085316440": {
+                "nama": "Manda Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085614975": {
+                "nama": "MANOJ SANJABI SIAHAAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087287654": {
+                "nama": "Marcel Febiola Sitohang",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087691905": {
+                "nama": "MASLON YONATANTA SITEPU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0074013937": {
+                "nama": "MAYASARI TAMBUNAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085345639": {
+                "nama": "MEISYA FEBYTA SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083989797": {
+                "nama": "Melantika Simare mare",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085638636": {
+                "nama": "MELITA BARUS",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082907863": {
+                "nama": "MEYKO ADITYA PRATAMA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089811180": {
+                "nama": "Michael Hutabalian",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3084314734": {
+                "nama": "MOHAMMAD NURIHSAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082624031": {
+                "nama": "Mona Inesa Sirait",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085722796": {
+                "nama": "MUHAMAD ALIF PRAYOGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075652238": {
+                "nama": "Muhammad Arjuna",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083356513": {
+                "nama": "MUHAMMAD ATAR SAPUTRA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073503380": {
+                "nama": "MUHAMMAD DAFFA RAIHAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086229958": {
+                "nama": "MUHAMMAD RIDWAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3986958232": {
+                "nama": "Muhammad Syah Ghalib",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0092416931": {
+                "nama": "Mutia Rahma Sembiring",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089304119": {
+                "nama": "MUTIARA CINTA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086670183": {
+                "nama": "NABILA AZZAHRA PURBA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088510794": {
+                "nama": "NABILA FAUZIA RIZQI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088975155": {
+                "nama": "NABILA SYAFA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072443041": {
+                "nama": "NADRATUN NAIMA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083122021": {
+                "nama": "NAILA KRISTIN SELVIA NAIBAHO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086919984": {
+                "nama": "NAISILA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089809802": {
+                "nama": "NATASYA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089749020": {
+                "nama": "Naza Triayu Desya",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089071185": {
+                "nama": "NIKE ARMEILITA RAJAGUKGUK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072609940": {
+                "nama": "NIKO ANGGARA SAPUTRA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0075981463": {
+                "nama": "NISCAYA KUMALA SARI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086952989": {
+                "nama": "Novani  Revalina Sianturi",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087820423": {
+                "nama": "Nuri Wulan Sari",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089774164": {
+                "nama": "NURLINA RISKA LIBORA SITOMPUL",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084965046": {
+                "nama": "NURUL QALBIAH AL-IKRIMAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083921775": {
+                "nama": "ODELIA SARTIKA PASARIBU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083823347": {
+                "nama": "ODOR SEREPINA SIAHAAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088387865": {
+                "nama": "PANDRI SANI SIMARMATA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082069384": {
+                "nama": "PARSAULIAN GENTA MANALU",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086648719": {
+                "nama": "PENCUS IMMANUEL NAINGGOLAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088976609": {
+                "nama": "PRISKA AGUS TRIANA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0079777325": {
+                "nama": "PUTRI AYU LESTARI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0078763800": {
+                "nama": "Putri Misda Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083810651": {
+                "nama": "PUTRI SALSABILA SIRAIT",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088031098": {
+                "nama": "Qolila Rasyiida Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073492970": {
+                "nama": "RACHEL CHECILITHA DARMADI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083561387": {
+                "nama": "RADIT ARDIANSYAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073699284": {
+                "nama": "RAFAEL IMANUEL VAZIRE NADEAK",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "3074501878": {
+                "nama": "RAFAEL NIKHOLAS IMMANUEL MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089060185": {
+                "nama": "RAFAEL REISYAFANY MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0079196740": {
+                "nama": "RAFIK HABIBBULLAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089378976": {
+                "nama": "Randi Muiz",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0071332629": {
+                "nama": "RANI ELISABET SINAGA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0076870322": {
+                "nama": "Ravi Manutama Pasaribu",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089692888": {
+                "nama": "REHAN AFDI AVANZA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0077374032": {
+                "nama": "Rena Lilis Lumban Toruan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086945381": {
+                "nama": "REVALDO SIAGIAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084095011": {
+                "nama": "Reysan Hutapea",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0074019825": {
+                "nama": "RIA WINDI RISHA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085860242": {
+                "nama": "RIFKI ADITYA WANDANA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0079542298": {
+                "nama": "RIFQI NAUFAL",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083183125": {
+                "nama": "RIRIS MEYLIN AGATHA SIHALOHO",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081402320": {
+                "nama": "RIZKY ABDUL PRATAMA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081535442": {
+                "nama": "ROSPIATI FREDELINA PANJAITAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072029223": {
+                "nama": "ROSYANA OKTAVIA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088573640": {
+                "nama": "Ruth Enjelina Butar Butar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089292113": {
+                "nama": "RUTH NOVELINA SIAHAAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087849184": {
+                "nama": "RUTH OKTAVIANTI SIMARMATA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0069941376": {
+                "nama": "SAHDAN FADIL",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089267861": {
+                "nama": "Salju Aprilia Permana",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084796104": {
+                "nama": "Santa Levriani Manurung",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0072816718": {
+                "nama": "SATRIA MAYA SITORUS",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084912776": {
+                "nama": "SENANDUNG APRIL NIATI HUTAGALUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088761506": {
+                "nama": "Senna Olivia",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088868911": {
+                "nama": "SEPTIAN GAMALIEL TAMPUBOLON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084694125": {
+                "nama": "Septiana Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088412555": {
+                "nama": "SERA SELBIAH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084019869": {
+                "nama": "SERLIN DELAURI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088775917": {
+                "nama": "SHEZA ALYA AZURA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081637151": {
+                "nama": "SHIREEN SARAGIH",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0079477583": {
+                "nama": "Sintya Sucitra Saragih",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089299662": {
+                "nama": "Siren Grasella Sinaga",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087419859": {
+                "nama": "SOFIE OKTIA KHAIRANI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082432692": {
+                "nama": "Sophia Monalisa",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089296618": {
+                "nama": "Sri Lestari Pasaribu",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086691255": {
+                "nama": "STEVEN DANIEL TAMPUBOLON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089208911": {
+                "nama": "SUCI AFRIZAM",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082276150": {
+                "nama": "SURYA LEONARDO SIANTURI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088993898": {
+                "nama": "TARADIVA DWI ANGGIA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081485588": {
+                "nama": "Tessa Lonika Silalahi",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088687972": {
+                "nama": "THALIA SRIWANI PURBA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082859126": {
+                "nama": "Theresia Labora Sirait",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084961437": {
+                "nama": "TIARA FIBRIYANTI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085822402": {
+                "nama": "TIARI OLIVIA SITUMORANG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0073921120": {
+                "nama": "TIODORA SITOMPUL",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088392131": {
+                "nama": "TUPANG ARNOLDI SIANTURI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088121784": {
+                "nama": "VANESSHA VITA VITRI SIMAMORA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089240614": {
+                "nama": "Veronica Simbolon",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088279366": {
+                "nama": "Viona Dwi Lita Hasibuan",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084326307": {
+                "nama": "WENDY LUTFI NUGRAHA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083485352": {
+                "nama": "Willy Jonathan Frisky Sipahutar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0078605474": {
+                "nama": "WINDA AULINA SIHOTANG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0089452481": {
+                "nama": "Windy Dewi Sandra Simanjuntak",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088914534": {
+                "nama": "WINDY JERESIA MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084393199": {
+                "nama": "WINRON YOSEPIN MANURUNG",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0087458471": {
+                "nama": "Wulan Guritno Sibuea",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0085264744": {
+                "nama": "YESSIKA RATU SILABAN",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084060479": {
+                "nama": "Yohana Frigya Sidabutar",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081337708": {
+                "nama": "YOHANES SION ROMORA SIANTURI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083627483": {
+                "nama": "YOLANDA TRITAMI SIMBOLON",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086938633": {
+                "nama": "YOSUA DUAN VROSSY SITORUS",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0082725989": {
+                "nama": "YULIA F.E.G SINURAT",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0088178427": {
+                "nama": "YUNITA SILALAHI",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0086525548": {
+                "nama": "Yunus Alhidayah",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0083459954": {
+                "nama": "ZAHWA VITALOKA",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0084024457": {
+                "nama": "Zhara Syafira",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        },
+        "0081906867": {
+                "nama": "Zulaicha Patriot Nasution",
+                "status": "LULUS",
+                "detail": "Silakan ambil SKL pada tanggal yang ditentukan."
+        }
+};
+        function cek() {
+            const input = document.getElementById('nisn-input').value.trim();
+            const res = document.getElementById('hasil-container');
+            res.style.display = 'block';
+            res.className = 'hasil';
+            if (db[input]) {
+                res.classList.add('lulus');
+                document.getElementById('hasil-nama').innerText = "Nama: " + db[input].nama;
+                document.getElementById('hasil-status').innerText = "Status: " + db[input].status;
+                document.getElementById('hasil-detail').innerText = db[input].detail;
+            } else {
+                res.classList.add('tidak-ditemukan');
+                document.getElementById('hasil-nama').innerText = "Data Tidak Ditemukan";
+                document.getElementById('hasil-status').innerText = "";
+                document.getElementById('hasil-detail').innerText = "NISN tidak terdaftar.";
+            }
+        }
+    </script>
+</body>
+</html>
